@@ -8,26 +8,27 @@ import {
   Tour,
   Why,
 } from "@/components/sections/home-sections";
-import { Faq } from "@/components/sections/faq";
+import { Faq, faqJsonLd, HOME_FAQ } from "@/components/sections/faq";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CuspAI: know what's moving, build what's next" },
+      { title: "CuspAI: a 2-minute daily brief and step-by-step build plans" },
       {
         name: "description",
         content:
-          "CuspAI gives you a two-minute daily brief on the fields you follow, and turns what you want to build into a plan with the tools, the costs and the steps. Coming soon to iPhone and Android.",
+          "Know what's moving, build what's next. CuspAI gives you a two-minute daily brief on the fields you follow, step-by-step build plans with free vs. paid AI tools and real prices, and a skill roadmap for your next role. Coming to iPhone and Android.",
       },
       { property: "og:title", content: "CuspAI: know what's moving, build what's next" },
       {
         property: "og:description",
         content:
-          "A two-minute daily brief on the fields you follow. A step-by-step plan for whatever you want to build. Free to read, and three build plans to try.",
+          "A 2-minute daily brief that ends. A step-by-step build plan with free and paid tools for whatever you want to make. A skill map for your next role. On iPhone and Android.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [faqJsonLd(HOME_FAQ)],
   }),
   component: Index,
 });

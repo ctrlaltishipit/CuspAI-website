@@ -1,6 +1,6 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Phone, Shot, type ShotName } from "@/components/phone";
+import { Phone, SHOT_ALT, Shot, type ShotName } from "@/components/phone";
 import type { Beat, Chapter, Point, Rect, Zoom } from "@/lib/tour-data";
 
 /* Timings, in ms. The cursor arrives just before the camera settles. */
@@ -147,7 +147,7 @@ export function AppTour({
               style={{ opacity: name === beat.shot ? 1 : 0 }}
               aria-hidden={name !== beat.shot}
             >
-              <Shot name={name} alt="" eager={i === 0 && variant === "hero"} />
+              <Shot name={name} alt={SHOT_ALT[name]} eager={i === 0 && variant === "hero"} />
             </div>
           ) : null,
         )}
@@ -225,9 +225,10 @@ export function AppTour({
   if (variant === "hero") {
     return (
       <div ref={root} className="relative">
-        <div role="img" aria-label={label}>
+        <figure>
           {screen}
-        </div>
+          <figcaption className="sr-only">{label}</figcaption>
+        </figure>
         {reduced ? null : (
           <div className="mx-auto mt-5 flex max-w-[320px] items-center gap-3">
             {control}
@@ -249,9 +250,10 @@ export function AppTour({
     <div ref={root} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
       {/* Phone first in the markup, so on a small screen you see it before the list. */}
       <div className="lg:order-2 lg:col-span-6">
-        <div role="img" aria-label={label}>
+        <figure>
           {screen}
-        </div>
+          <figcaption className="sr-only">{label}</figcaption>
+        </figure>
         <div className="mx-auto mt-5 flex min-h-[2.75rem] max-w-[340px] items-center justify-center gap-3">
           {reduced ? null : control}
           <p className="text-sm leading-snug text-muted-foreground" aria-hidden={!beat.note}>

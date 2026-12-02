@@ -64,6 +64,7 @@ export function SiteNav() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <span aria-hidden="true" className="mr-2 hidden h-6 w-px bg-border md:block" />
           <ThemeToggle />
           <a href="#waitlist" className="btn btn-primary btn-sm hidden sm:inline-flex">
             Join the waitlist

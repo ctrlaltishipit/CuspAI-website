@@ -3,7 +3,7 @@ import { Check, Minus } from "lucide-react";
 import { useState } from "react";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { Faq, type FaqItem } from "@/components/sections/faq";
+import { Faq, faqJsonLd, type FaqItem } from "@/components/sections/faq";
 import { PricingCards } from "@/components/sections/pricing-cards";
 import { SectionHead } from "@/components/typography";
 import { FEATURE_ROWS, TIERS, type Cell } from "@/lib/pricing";
@@ -26,6 +26,7 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
+    scripts: [faqJsonLd(PRICING_FAQ)],
   }),
   component: PricingPage,
 });

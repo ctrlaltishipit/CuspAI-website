@@ -4,7 +4,31 @@ import { useState, type ReactNode } from "react";
 import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/typography";
 
-export type FaqItem = { q: string; a: ReactNode };
+/**
+ * One question. `a` is what the page shows. When `a` is not plain text (it
+ * holds a link, say), `text` carries the same answer as plain words for the
+ * FAQPage structured data, so search engines read what visitors read.
+ */
+export type FaqItem = { q: string; a: ReactNode; text?: string };
+
+/** FAQPage structured data (schema.org) for a list of questions. */
+export function faqJsonLd(items: FaqItem[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map((item) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.text ?? (typeof item.a === "string" ? item.a : ""),
+        },
+      })),
+    }),
+  };
+}
 
 /** The questions people ask before signing up, answered against the real app. */
 export const HOME_FAQ: FaqItem[] = [
@@ -38,6 +62,7 @@ export const HOME_FAQ: FaqItem[] = [
   },
   {
     q: "What happens to my data?",
+    text: "In guest mode, everything you do stays on your phone. When you ask for a plan, the goal you typed is sent to our server and to the AI model that writes it. We don't sell your data. The Privacy Policy has the details.",
     a: (
       <>
         In guest mode, everything you do stays on your phone. When you ask for a plan, the goal you

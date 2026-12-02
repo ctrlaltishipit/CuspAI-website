@@ -47,22 +47,11 @@ export function Hero() {
             className="fade-up t-lead measure mt-6 text-muted-foreground"
             style={{ ["--d" as string]: "420ms" }}
           >
-            CuspAI reads the newsletters and podcasts in your field and hands you the few things
-            worth knowing. When you want to build something, it turns your goal into a plan: the
-            tools, the costs and the steps.
+            A <strong className="font-semibold text-foreground">2-minute daily brief</strong> on the
+            fields you follow, and a{" "}
+            <strong className="font-semibold text-foreground">step-by-step build plan</strong> for
+            whatever you want to make, with free and paid tools priced side by side.
           </p>
-
-          <dl
-            className="fade-up mt-8 flex items-baseline gap-4 border-y border-border py-4"
-            style={{ ["--d" as string]: "480ms" }}
-          >
-            <dt className="whitespace-nowrap font-display text-3xl tracking-tight text-foreground md:text-4xl">
-              2 minutes
-            </dt>
-            <dd className="text-muted-foreground">
-              to read it all. Any time of day. Then it ends.
-            </dd>
-          </dl>
 
           <div className="fade-up mt-8 max-w-xl" style={{ ["--d" as string]: "540ms" }}>
             <WaitlistForm id="email-hero" source="hero" />

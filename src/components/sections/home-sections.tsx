@@ -12,9 +12,8 @@ import {
   UserRound,
   type LucideIcon,
 } from "lucide-react";
-import type { ReactNode } from "react";
 import { AppTour } from "@/components/app-tour";
-import { Phone } from "@/components/phone";
+import { Phone, SHOT_ALT } from "@/components/phone";
 import { CountUp, Reveal, Spotlight } from "@/components/reveal";
 import { PricingCards } from "@/components/sections/pricing-cards";
 import { SectionHead } from "@/components/typography";
@@ -128,16 +127,32 @@ export function Tour() {
 /* Features                                                                */
 /* ---------------------------------------------------------------------- */
 
+/** A dot-led list: the short highlights under a card's one-line summary. */
+function Points({ items }: { items: string[] }) {
+  return (
+    <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-[0.9375rem]">
+      {items.map((line) => (
+        <li key={line} className="flex gap-3 leading-snug text-foreground">
+          <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+          <span>{line}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Feature({
   icon: Icon,
   title,
-  children,
+  summary,
+  points,
   className = "",
   delay = 0,
 }: {
   icon: LucideIcon;
   title: string;
-  children: ReactNode;
+  summary: string;
+  points: string[];
   className?: string;
   delay?: number;
 }) {
@@ -148,7 +163,8 @@ function Feature({
           <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
         </span>
         <h3 className="t-h3 mt-5">{title}</h3>
-        <div className="mt-3 leading-relaxed text-muted-foreground">{children}</div>
+        <p className="mt-2 leading-relaxed text-muted-foreground">{summary}</p>
+        <Points items={points} />
       </Spotlight>
     </Reveal>
   );
@@ -182,8 +198,8 @@ export function Features() {
         <Reveal>
           <SectionHead
             eyebrow="What is inside"
-            title="One app for keeping up and for getting on with it."
-            lead="Here is everything it does today. All of it is in the app now."
+            title="Step-by-step build plans, a 2-minute daily brief and a skill map, in one app."
+            lead="Everything below is in the app today, on iPhone and Android."
           />
         </Reveal>
 
@@ -196,35 +212,22 @@ export function Features() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
                     <MapIcon size={22} strokeWidth={1.75} aria-hidden="true" />
                   </span>
-                  <h3 className="t-h3 mt-5">A plan for whatever you want to build</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">
-                    Type a goal. You get every step on one map, with a free tool and a paid tool for
-                    each.
+                  <h3 className="t-h3 mt-5">Step-by-step build plans with free and paid tools</h3>
+                  <p className="mt-2 leading-relaxed text-muted-foreground">
+                    Type a goal and see every step on one map.
                   </p>
-                  <ul className="mt-6 space-y-3 text-[0.9375rem]">
-                    {[
-                      "Twelve common goals built in, from a website to a newsletter",
-                      "Real prices and free-plan limits on every tool",
-                      "One tap for All free, Best mix or All paid",
-                      "A check that every step has a tool, and the monthly total",
-                    ].map((line) => (
-                      <li key={line} className="flex gap-3 leading-snug">
-                        <span
-                          aria-hidden="true"
-                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                        />
-                        <span>{line}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Points
+                    items={[
+                      "A free tool and a paid tool for each step",
+                      "Real prices and free-plan limits",
+                      "All free, Best mix or All paid in one tap",
+                      "Twelve common goals built in",
+                    ]}
+                  />
                 </div>
                 <div className="relative h-72 overflow-hidden border-t border-border bg-deep md:h-auto md:border-l md:border-t-0">
                   <div className="absolute inset-x-6 top-8 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:inset-x-8">
-                    <Phone
-                      shot="plan-mix"
-                      glow={false}
-                      alt="A CuspAI build plan for a website: the steps down the middle, free tools on the left, paid tools on the right, with the picked tools lit up."
-                    />
+                    <Phone shot="plan-mix" glow={false} alt={SHOT_ALT["plan-mix"]} />
                   </div>
                 </div>
               </div>
@@ -234,45 +237,42 @@ export function Features() {
           <Feature
             icon={FileDown}
             title="A playbook you can print"
+            summary="Save any plan as an A4 PDF."
+            points={[
+              "The tools you picked",
+              "Steps in order",
+              "Exact links and commands",
+              "On Starter and Pro",
+            ]}
             className="md:col-span-4"
             delay={60}
-          >
-            <p>
-              Save the plan as an A4 PDF: the tools you picked, the steps in order, and the exact
-              links and commands. Included on Starter and Pro.
-            </p>
-          </Feature>
+          />
 
-          <Feature icon={Newspaper} title="A daily brief that ends" className="md:col-span-4">
-            <p>
-              A short list from the fields you follow. Each item says why it reached you. When you
-              finish, it tells you that you are up to date.
-            </p>
-          </Feature>
+          <Feature
+            icon={Newspaper}
+            title="A 2-minute daily brief that ends"
+            summary="A short list from the fields you follow."
+            points={["Each item says why it reached you", "Tells you when you are up to date"]}
+            className="md:col-span-4"
+          />
 
           <Feature
             icon={Headphones}
             title="Newsletters and podcasts, sorted"
+            summary="The top three for each interest, in Discover."
+            points={["Search and filter by format", "Open the original in one tap"]}
             className="md:col-span-4"
             delay={60}
-          >
-            <p>
-              Discover shows the top three for each interest. Search, filter by newsletter or
-              podcast, and open the original in one tap.
-            </p>
-          </Feature>
+          />
 
           <Feature
             icon={Route}
             title="A skill map for your next role"
+            summary="From the role you have to the one you want."
+            points={["Four to six skills, and why each matters", "Numbered steps for each"]}
             className="md:col-span-4"
             delay={120}
-          >
-            <p>
-              Say where you are and where you want to be. You get four to six skills, why each
-              matters, and numbered steps to get there.
-            </p>
-          </Feature>
+          />
 
           {/* Interests, with the topic list drifting past. */}
           <Reveal className="md:col-span-7">
@@ -281,10 +281,9 @@ export function Features() {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
                   <ListChecks size={22} strokeWidth={1.75} aria-hidden="true" />
                 </span>
-                <h3 className="t-h3 mt-5">Built from what you choose to follow</h3>
-                <p className="mt-3 max-w-lg leading-relaxed text-muted-foreground">
-                  Pick from eighteen topics across work, life and ideas, then add your own. You can
-                  follow up to twenty-five, and change them whenever you like.
+                <h3 className="t-h3 mt-5">18 topics to follow, up to 25 in all</h3>
+                <p className="mt-2 max-w-lg leading-relaxed text-muted-foreground">
+                  Pick from work, life and ideas, add your own, and change them whenever you like.
                 </p>
               </div>
               <div
@@ -310,37 +309,27 @@ export function Features() {
           <Reveal delay={60} className="md:col-span-5">
             <Spotlight as="article" className="card h-full p-6 md:p-8">
               <h3 className="t-h3">And the small things</h3>
-              <ul className="mt-5 space-y-5">
+              <ul className="mt-5 space-y-4">
                 {[
                   {
                     icon: UserRound,
-                    t: "Try it as a guest",
-                    d: "No account needed. Everything stays on your phone.",
+                    t: "Guest mode",
+                    d: "No account. Everything stays on your phone.",
                   },
-                  {
-                    icon: Bell,
-                    t: "A reminder, if you want one",
-                    d: "One notification a day at 8:00. Tap again to turn it off.",
-                  },
-                  {
-                    icon: Bookmark,
-                    t: "Save for later",
-                    d: "Keep any item. It still shows why it reached you.",
-                  },
+                  { icon: Bell, t: "An 8:00 reminder", d: "One a day, if you want it." },
+                  { icon: Bookmark, t: "Save for later", d: "Keeps the reason it reached you." },
                 ].map(({ icon: Icon, t, d }) => (
                   <li key={t} className="flex gap-4">
                     <Icon
                       size={20}
                       strokeWidth={1.75}
                       aria-hidden="true"
-                      className="mt-1 shrink-0 text-accent-text"
+                      className="mt-0.5 shrink-0 text-accent-text"
                     />
-                    <div>
-                      <p className="font-medium text-foreground">{t}</p>
-                      <p className="mt-0.5 text-[0.9375rem] leading-snug text-muted-foreground">
-                        {d}
-                      </p>
-                    </div>
+                    <p className="leading-snug">
+                      <span className="font-medium text-foreground">{t}.</span>{" "}
+                      <span className="text-muted-foreground">{d}</span>
+                    </p>
                   </li>
                 ))}
               </ul>
