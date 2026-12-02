@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { FilmLoop, type FilmName } from "@/components/film-loop";
 import { PageHero } from "@/components/page-hero";
 import { Phone, type ShotName } from "@/components/phone";
 import { Parallax, Reveal, ScrollFocus } from "@/components/reveal";
@@ -44,6 +45,8 @@ const EXAMPLES: {
   after: string;
   shot: ShotName;
   alt: string;
+  /** A loop from the launch film, shown in place of the still screen. */
+  film?: FilmName;
   caption: string;
 }[] = [
   {
@@ -61,8 +64,9 @@ const EXAMPLES: {
     after: "A plan to start tonight, and the cost of every choice before any money is spent.",
     shot: "plan-mix",
     alt: "A CuspAI plan for building a website, with the Best mix tools picked and the line All 4 phases covered, about $36 a month.",
+    film: "cuspai-03-free-or-paid-tool-and-the-monthly-bill",
     caption:
-      "The website plan with Best mix picked. Free tools sit on the left, paid on the right.",
+      "Every step with a free tool and a paid one. Best mix brings the website plan to about $36 a month.",
   },
   {
     id: "sales",
@@ -196,11 +200,15 @@ function UseCasesPage() {
               <div className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
                 <Reveal variant="scale" delay={80}>
                   <figure>
-                    <Parallax speed={flip ? 34 : 52}>
-                      <ScrollFocus>
-                        <Phone shot={ex.shot} alt={ex.alt} className="max-w-[290px]" />
-                      </ScrollFocus>
-                    </Parallax>
+                    {ex.film ? (
+                      <FilmLoop name={ex.film} />
+                    ) : (
+                      <Parallax speed={flip ? 34 : 52}>
+                        <ScrollFocus>
+                          <Phone shot={ex.shot} alt={ex.alt} className="max-w-[290px]" />
+                        </ScrollFocus>
+                      </Parallax>
+                    )}
                     <figcaption className="mx-auto mt-6 max-w-[290px] text-center text-sm leading-snug text-subtle">
                       {ex.caption}
                     </figcaption>

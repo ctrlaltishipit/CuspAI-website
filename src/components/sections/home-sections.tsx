@@ -3,18 +3,13 @@ import {
   ArrowRight,
   Bell,
   Bookmark,
-  FileDown,
   Headphones,
   ListChecks,
-  Map as MapIcon,
-  Newspaper,
-  Route,
   UserRound,
   type LucideIcon,
 } from "lucide-react";
 import { AppTour } from "@/components/app-tour";
-import { BuildPlanFilm } from "@/components/build-plan-film";
-import { Phone, SHOT_ALT } from "@/components/phone";
+import { FilmLoop, type FilmName } from "@/components/film-loop";
 import { CountUp, Reveal, Spotlight } from "@/components/reveal";
 import { PricingCards } from "@/components/sections/pricing-cards";
 import { SectionHead } from "@/components/typography";
@@ -110,7 +105,7 @@ export function Why() {
             </p>
           </Reveal>
           <Reveal delay={80} className="md:col-span-8">
-            <BuildPlanFilm />
+            <FilmLoop name="cuspai-hero" />
           </Reveal>
         </div>
       </div>
@@ -162,13 +157,16 @@ function Points({ items }: { items: string[] }) {
 
 function Feature({
   icon: Icon,
+  film,
   title,
   summary,
   points,
   className = "",
   delay = 0,
 }: {
-  icon: LucideIcon;
+  icon?: LucideIcon;
+  /** A loop from the launch film, shown across the top of the card in place of the icon. */
+  film?: FilmName;
   title: string;
   summary: string;
   points: string[];
@@ -177,13 +175,18 @@ function Feature({
 }) {
   return (
     <Reveal delay={delay} className={className}>
-      <Spotlight as="article" className="card card-hover h-full p-6 md:p-7">
-        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
-          <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-        </span>
-        <h3 className="t-h3 mt-5">{title}</h3>
-        <p className="mt-2 leading-relaxed text-muted-foreground">{summary}</p>
-        <Points items={points} />
+      <Spotlight as="article" className="card card-hover flex h-full flex-col overflow-hidden">
+        {film ? <FilmLoop name={film} framed={false} className="border-b border-border" /> : null}
+        <div className="p-6 md:p-7">
+          {Icon && !film ? (
+            <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
+              <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
+            </span>
+          ) : null}
+          <h3 className="t-h3">{title}</h3>
+          <p className="mt-2 leading-relaxed text-muted-foreground">{summary}</p>
+          <Points items={points} />
+        </div>
       </Spotlight>
     </Reveal>
   );
@@ -223,38 +226,22 @@ export function Features() {
         </Reveal>
 
         <div className="mt-12 grid grid-cols-1 gap-5 md:mt-14 md:grid-cols-12">
-          {/* The big one: build plans, with the plan map beside the words. */}
-          <Reveal className="md:col-span-8">
-            <Spotlight as="article" className="card h-full overflow-hidden">
-              <div className="grid h-full md:grid-cols-[1.1fr_0.9fr]">
-                <div className="p-6 md:p-8">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
-                    <MapIcon size={22} strokeWidth={1.75} aria-hidden="true" />
-                  </span>
-                  <h3 className="t-h3 mt-5">Step-by-step build plans with free and paid tools</h3>
-                  <p className="mt-2 leading-relaxed text-muted-foreground">
-                    Type a goal and see every step on one map.
-                  </p>
-                  <Points
-                    items={[
-                      "A free tool and a paid tool for each step",
-                      "Real prices and free-plan limits",
-                      "All free, Best mix or All paid in one tap",
-                      "Twelve common goals built in",
-                    ]}
-                  />
-                </div>
-                <div className="relative h-72 overflow-hidden border-t border-border bg-deep md:h-auto md:border-l md:border-t-0">
-                  <div className="absolute inset-x-6 top-8 [mask-image:linear-gradient(to_bottom,black_70%,transparent)] md:inset-x-8">
-                    <Phone shot="plan-mix" glow={false} alt={SHOT_ALT["plan-mix"]} />
-                  </div>
-                </div>
-              </div>
-            </Spotlight>
-          </Reveal>
+          {/* The four with a clip from the launch film: two pairs. */}
+          <Feature
+            film="cuspai-02-say-it-see-the-plan-on-one-map"
+            title="Step-by-step build plans with free and paid tools"
+            summary="Type a goal and see every step on one map."
+            points={[
+              "A free tool and a paid tool for each step",
+              "Real prices and free-plan limits",
+              "All free, Best mix or All paid in one tap",
+              "Twelve common goals built in",
+            ]}
+            className="md:col-span-6"
+          />
 
           <Feature
-            icon={FileDown}
+            film="cuspai-04-first-steps-for-a-first-timer"
             title="A playbook you can print"
             summary="Save any plan as an A4 PDF."
             points={[
@@ -263,16 +250,25 @@ export function Features() {
               "Exact links and commands",
               "On Starter and Pro",
             ]}
-            className="md:col-span-4"
+            className="md:col-span-6"
             delay={60}
           />
 
           <Feature
-            icon={Newspaper}
+            film="cuspai-01-a-short-list-that-ends"
             title="A 2-minute daily brief that ends"
             summary="A short list from the fields you follow."
             points={["Each item says why it reached you", "Tells you when you are up to date"]}
-            className="md:col-span-4"
+            className="md:col-span-6"
+          />
+
+          <Feature
+            film="cuspai-05-skills-between-your-role-and-the-next"
+            title="A skill map for your next role"
+            summary="From the role you have to the one you want."
+            points={["Four to six skills, and why each matters", "Numbered steps for each"]}
+            className="md:col-span-6"
+            delay={60}
           />
 
           <Feature
@@ -280,22 +276,15 @@ export function Features() {
             title="Newsletters and podcasts, sorted"
             summary="The top three for each interest, in Discover."
             points={["Search and filter by format", "Open the original in one tap"]}
-            className="md:col-span-4"
-            delay={60}
-          />
-
-          <Feature
-            icon={Route}
-            title="A skill map for your next role"
-            summary="From the role you have to the one you want."
-            points={["Four to six skills, and why each matters", "Numbered steps for each"]}
-            className="md:col-span-4"
-            delay={120}
+            className="md:col-span-5"
           />
 
           {/* Interests, with the topic list drifting past. */}
-          <Reveal className="md:col-span-7">
-            <Spotlight as="article" className="card h-full overflow-hidden">
+          <Reveal delay={60} className="md:col-span-7">
+            <Spotlight
+              as="article"
+              className="card flex h-full flex-col justify-between overflow-hidden"
+            >
               <div className="p-6 md:p-8">
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-accent-soft text-accent-text">
                   <ListChecks size={22} strokeWidth={1.75} aria-hidden="true" />
@@ -325,10 +314,10 @@ export function Features() {
             </Spotlight>
           </Reveal>
 
-          <Reveal delay={60} className="md:col-span-5">
+          <Reveal className="md:col-span-12">
             <Spotlight as="article" className="card h-full p-6 md:p-8">
               <h3 className="t-h3">And the small things</h3>
-              <ul className="mt-5 space-y-4">
+              <ul className="mt-5 grid gap-4 md:grid-cols-3 md:gap-8">
                 {[
                   {
                     icon: UserRound,
@@ -410,6 +399,7 @@ export function Audience() {
           <p className="mt-3 text-sm text-subtle">
             Source: Great Learning, over a million learners
           </p>
+          <FilmLoop name="cuspai-06-free-to-try-no-tech-background" className="mt-8" />
           <Link to="/use-cases" className="btn btn-quiet group mt-8">
             Read four worked examples
             <ArrowRight size={18} aria-hidden="true" className="arrow" />
