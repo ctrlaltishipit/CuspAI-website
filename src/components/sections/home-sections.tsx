@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { AppTour } from "@/components/app-tour";
+import { BuildPlanFilm } from "@/components/build-plan-film";
 import { Phone, SHOT_ALT } from "@/components/phone";
 import { CountUp, Reveal, Spotlight } from "@/components/reveal";
 import { PricingCards } from "@/components/sections/pricing-cards";
@@ -93,6 +94,24 @@ export function Why() {
               </article>
             </Reveal>
           ))}
+        </div>
+
+        {/* The answer to "very few were shown how", in thirteen seconds. */}
+        <div className="mt-6 grid items-center gap-8 border-t border-border pt-12 md:mt-8 md:grid-cols-12 md:gap-10 md:pt-14">
+          <Reveal className="md:col-span-4">
+            <p className="chip">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+              Build
+            </p>
+            <h3 className="t-h3 mt-4">So here is the how.</h3>
+            <p className="mt-3 leading-relaxed text-muted-foreground">
+              Say what you want to build. CuspAI lays out every step with a free tool and a paid
+              tool, and tells you what your picks cost a month.
+            </p>
+          </Reveal>
+          <Reveal delay={80} className="md:col-span-8">
+            <BuildPlanFilm />
+          </Reveal>
         </div>
       </div>
     </section>
